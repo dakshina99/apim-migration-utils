@@ -1,0 +1,23 @@
+# Ignore JDBC drivers directory
+drivers/
+
+# Ignore compiled Java files
+*.class
+
+# Ignore backup files
+*.backup
+
+# Ignore temporary files
+*.tmp
+
+# Ignore OS specific files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.iml
+
+# Ignore log files
+*.log
