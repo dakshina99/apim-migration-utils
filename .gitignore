@@ -233,4 +233,7 @@ test-results/
 # Custom script outputs
 *-output.txt
 *-results.txt
-.DS_Store
+
+logs
+jmx_output
+apim_logs

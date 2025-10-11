@@ -40,7 +40,7 @@ get_jdbc_url() {
       echo "https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc11/23.7.0.25.01/ojdbc11-23.7.0.25.01.jar"
       ;;
     db2)
-      echo "https://repo1.maven.org/maven2/com/ibm/db2/jcc/db2jcc4/11.5.9.0/db2jcc4-11.5.9.0.jar"
+      echo "https://repo1.maven.org/maven2/com/ibm/db2/jcc/11.5.9.0/jcc-11.5.9.0.jar"
       ;;
     *)
       print_error "Unknown DB type: $1"
@@ -91,6 +91,9 @@ get_jdbc_jar() {
             ;;
         oracle)
             echo "drivers/oracle-driver.jar"
+            ;;
+        db2)
+            echo "drivers/db2-driver.jar"
             ;;
         *)
             print_error "Unknown DB type: $db_type"
@@ -287,13 +290,14 @@ get_db_type() {
     echo "  2) postgres   - PostgreSQL Database"
     echo "  3) mssql      - Microsoft SQL Server"
     echo "  4) oracle     - Oracle Database"
+    echo "  5) db2        - IBM DB2 Database"
     echo ""
     
     while true; do
-        read -p "Enter database type (mysql/postgres/mssql/oracle): " DB_TYPE
+        read -p "Enter database type (mysql/postgres/mssql/oracle/db2): " DB_TYPE
         
         case "$DB_TYPE" in
-            mysql|postgres|mssql|oracle)
+            mysql|postgres|mssql|oracle|db2)
                 print_success "Selected database type: $DB_TYPE"
                 break
                 ;;
@@ -317,8 +321,13 @@ get_db_type() {
                 print_success "Selected database type: $DB_TYPE"
                 break
                 ;;
+            5)
+                DB_TYPE="db2"
+                print_success "Selected database type: $DB_TYPE"
+                break
+                ;;
             *)
-                print_error "Invalid database type. Please choose from: mysql, postgres, mssql, oracle"
+                print_error "Invalid database type. Please choose from: mysql, postgres, mssql, oracle, db2"
                 ;;
         esac
     done

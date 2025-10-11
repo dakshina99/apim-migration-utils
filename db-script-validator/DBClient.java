@@ -62,7 +62,7 @@ public class DBClient {
 
         if (args.length < 2) {
             System.out.println("Usage: java DBClient <database-type> <path-to-sql-file>");
-            System.out.println("Database types: mysql, postgres, mssql, oracle");
+            System.out.println("Database types: mysql, postgres, mssql, oracle, db2");
             return;
         }
 
@@ -105,7 +105,7 @@ public class DBClient {
             InputStream is = new FileInputStream(dbScriptPath);
             List<String> sqlStatements = readSQLStatements(is, dbType);
             for (String sqlStatement : sqlStatements) {
-                if ("oracle".equals(dbType)) {
+                if ("oracle".equals(dbType) || "db2".equals(dbType)) {
                     statement = connection.createStatement();
                     statement.executeUpdate(sqlStatement);
                 } else {
@@ -175,7 +175,7 @@ public class DBClient {
                 if (!isProcedure && line.contains(";")) {
                     isFoundQueryEnd = true;
                 }
-                if ("oracle".equals(dbType)) {
+                if ("oracle".equals(dbType) || "db2".equals(dbType)) {
                     isFoundQueryEnd = "/".equals(line.trim());
                     sqlQuery = sqlQuery.replaceAll("/", "");
                 }

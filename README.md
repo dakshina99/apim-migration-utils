@@ -85,7 +85,7 @@ Test SQL scripts against different database types with automatic JDBC driver man
    ```
 
 #### What the script does:
-- ✅ Prompts you to select database type (mysql/postgres/mssql/oracle)
+- ✅ Prompts you to select database type (mysql/postgres/mssql/oracle/db2)
 - ✅ Downloads appropriate JDBC driver automatically
 - ✅ Compiles Java client with database-specific driver
 - ✅ Executes your SQL script against the selected database
@@ -96,6 +96,7 @@ Test SQL scripts against different database types with automatic JDBC driver man
 - **PostgreSQL** - `postgres`
 - **Microsoft SQL Server** - `mssql`
 - **Oracle Database** - `oracle`
+- **IBM DB2** - `db2`
 
 ### 2. Schema Diff Generator
 
@@ -181,6 +182,14 @@ oracle.url=jdbc:oracle:thin:@localhost:1521/XE
 oracle.username=username
 oracle.password=password
 oracle.driver=oracle.jdbc.driver.OracleDriver
+```
+
+#### IBM DB2
+```properties
+db2.url=jdbc:db2://localhost:50000/database_name
+db2.username=username
+db2.password=password
+db2.driver=com.ibm.db2.jcc.DB2Driver
 ```
 
 ## 🐛 Troubleshooting
